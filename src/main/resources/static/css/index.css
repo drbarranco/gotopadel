@@ -1,0 +1,499 @@
+@import 'variables.css';
+
+/* Estilo de color general del cuerpo  */
+body {    
+    background-color: var(--color-azul);
+    color: var(--color-verde);   
+}
+/* Estilos para la cabecera  */
+header {
+    background-color: var(--color-fondo-oscuro);
+    color: #ffffff;
+    text-align: center;    
+}
+.cabecera {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 0;
+    width: 100vw;
+}
+.cabecera h1 {
+    font-size: 50px;
+}
+/* Elementos de la cabecera  */
+.go {
+    animation: desplazarDerecha 1.5s forwards;    
+    opacity: 0;
+}
+.to {
+    animation: desplazarIzquierda 1.5s forwards 1.5s;    
+    opacity: 0;
+}
+header .logo img {
+    width: 150px;
+    text-align: center;
+    border-radius: 50%;
+    animation: escalar 1.5s forwards 3s;
+    opacity: 0%;
+}
+/* Menu de navegación */
+header nav {
+    border: 2px solid whitesmoke;
+    height: 5vh;
+    align-content: center;
+    border-radius: 15px;    
+}
+header nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    list-style: none;
+}
+header nav ul li a {
+    color: whitesmoke;
+    text-decoration: none;
+}
+/* Zona de presentación de la página  */
+.intro {
+    position: relative;   
+    color:whitesmoke;
+    height: 600px;
+    width: 100%;
+    text-align: center;
+    padding: 100px 0;
+    border: 2px solid #f5f5f5;
+    border-radius: 15px;
+    margin-top: 10px;    
+}
+.intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../img/pista1.png') no-repeat center center/cover;    
+    filter: brightness(70%);
+    z-index: 1;   
+}
+.intro h1,
+.intro p,
+.botones-acceso {
+    position: relative;
+    z-index: 2;
+}
+.intro h1 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+.intro p {
+    margin: 100px 0px 150px 0px;
+    font-size: 1.8rem;
+}
+/* Botones de login y registro  */
+.div-botones-acceso{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 100px;    
+}
+.botones-acceso{
+    text-align: center;
+    background-color: var(--color-secundario);
+    color: whitesmoke;
+    padding: 10px 20px;
+    width: 200px;
+    border: 2px solid whitesmoke;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 15px;   
+}
+
+/* Estilos generales de los formularios de login y registro  */
+fieldset{       
+    border: none;   
+}
+legend{
+    font-size: 1.2rem;
+    font-weight: bold;    
+    color:whitesmoke;
+    margin: 0 auto 20px auto;
+    background-color: var(--color-azul);
+    border-radius: 15px;
+    padding: 0 20px;
+    border: 2px solid whitesmoke;
+}
+#formulario-login,
+#formulario-registro {
+    display: flex;
+    flex-direction: column;
+    width: 25vw;
+    background-color: #10537A;
+    margin: 0 auto;
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 20px;
+    border: 2px solid var(--color-verde);
+    color: whitesmoke;
+}
+/* Contenedor del formulario de login  */
+.login {
+    background: url('../img/pista2.png') no-repeat center center/cover;    
+    text-align: center;
+    padding: 100px 0;
+    display: none;    
+}
+
+/* Campos de entrada del formulario de login  */
+#formulario-login input {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    padding: 10px;    
+}
+/* Botón de acceso en el formulario de login  */
+.boton-login {
+    margin-top: 1.5em;
+    font-size: 20px;
+    font-weight: bold;
+    width: 50%;
+    align-self: center;
+}
+/* Contenedor del formulario de registro  */
+.registro {
+    background: url('../img/registro.png') no-repeat center center/cover;
+    filter: blur(50%);
+    display: none;
+    height: 100vh ;
+    text-align: center;    
+    align-content: center;
+}
+/* Estilo de los campos del formulario de registro  */
+.registro input,
+.registro select {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    padding: 5px;
+}
+.nuevoPassword, .repetirPassword {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 5px; 
+    align-items: center; 
+}
+.nuevoPassword label, .repetirPassword label {
+    grid-column: span 2; 
+}
+.nuevoPassword input, .repetirPassword input {
+    grid-column: 1 / 2; /* Coloca el input en la primera columna */  
+}
+.nuevoPassword i, .repetirPassword i {
+    grid-column: 2 / 3;
+    cursor: pointer;
+    margin-bottom: 20px;
+    justify-self: end; /* Alinea la imagen a la derecha */
+}
+.radio-genero {
+    display: grid;
+    grid-template-areas:
+        "lbGenero lbGenero"
+        "rd1 rd2";
+    border: 1px solid white;
+    border-radius: 20px;
+    margin-bottom: 10px;  
+}
+#lbGenero {
+    grid-area: lbGenero;    
+}
+.rd1{
+    grid-area: rd1;
+}
+.rd2{
+    grid-area: rd2;
+}
+/* Contenedor de los botones del formulario de registro  */
+.botones-registro{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+/* Botones de limpiar y enviar del formulario de registro  */
+#limpiar, #enviar{
+    font-size: 18px;
+    display: inline;
+    width: 30%;
+    font-weight: bold;
+}
+/* Texto debajo de los formularios  */
+.pie-formularios {
+    color: whitesmoke;
+    width: fit-content;    
+    font-weight: bold;
+    margin: 20px auto; 
+    background-color: var(--color-azul);
+    padding: 5px 30px;
+    border-radius: 15px;
+}
+.pie-formularios a{
+    margin-left: 10px;
+    color: var(--color-resaltado);
+}
+/* Mensajes de éxito y error de los formularios  */
+.error-login, .error-registro, .exito-login, .exito-registro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--color-fondo-oscuro);
+    border: 2px solid whitesmoke;
+    padding: 15px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    display:none;
+}
+.error-login h3, .error-registro h3{
+    color:red;
+}
+.exito-login h3, .exito-registro h3 {
+    color:var(--color-verde);
+}
+
+/* Zona de noticias  */
+.noticias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    border: 2px solid whitesmoke;
+    border-radius: 15px;
+}
+/* Contenedor de los artículos  */
+#contenedor-noticias {   
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    margin-top: 50px;    
+    gap: 70px;    
+}
+
+#subtitulo-noticias {
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+/* Botones para cambiar de noticia  */
+#anterior,
+#siguiente {         
+    margin: 50px;
+    cursor: pointer;
+}
+/* Estilo para los artículos de noticia  */
+.noticia-articulo {
+    flex: 0 0 30%;
+    margin: 0 10px;
+    padding: 15px;
+    border: 2px solid var(--color-verde);
+    background-color: var(--color-fondo-claro);
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transform: scale(0.8);
+    min-height: fit-content;
+}
+.noticia-articulo img {
+    max-width: 100%;
+    height: 200px;
+    margin: 10px 0;
+}
+/* Artículo que se encuentra en al centro  */
+.noticia-articulo.activo {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.1);    
+    color: darkslategray;    
+}
+.noticia-articulo h2 {
+    font-size: 20px;
+}
+.noticia-articulo p {
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* Zona de visualización de pistas de pádel  */
+.pistas{
+    border: 2px solid whitesmoke;
+    border-radius: 15px;
+    margin-top: 10px;
+    padding-bottom: 20px;
+}
+/* Contenedor del selector de ciudades */
+#selector-ciudades {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+/* Selector para la ciudad */
+#ciudades {
+    border-radius: 5px;
+    margin-left: 2%;
+    height: 30px;
+}
+/* Contenedor de pistas  */
+#contenedor-pistas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;  
+    text-align: center;
+    justify-items: center;
+    margin: 0 auto;
+    width: max-content; 
+}
+/* Estilo para cada ficha de pista  */
+.pista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--color-fondo-claro);
+    color: darkslategray;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px;
+    width: 60vh;
+    height: 40vh;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.pista h3 {
+    margin-top: 0;
+}
+.pista a img {
+    width: 350px;   
+    height: 200px;    
+    cursor: pointer;
+    object-fit: cover;
+}
+.pista p {
+    margin: 5px 0;
+}
+/* Enlace para cargar más pistas  */
+#mas-pistas {
+    text-align: center;
+    cursor: pointer;
+    color: #eea509;
+    text-decoration: underline;
+}
+
+/* Zona de características  */
+.features {
+    margin-top: 10px;
+    display: grid;
+    grid-template-areas: 
+        'cabecera cabecera' 
+        'feature1 feature2' 
+        'feature3 feature4'; 
+    row-gap: 120px;    
+    justify-items: center; 
+    border: 2px solid whitesmoke;
+    border-radius: 15px;
+    padding: 50px 100px 150px 100px;    
+}
+.features h2 {
+    grid-area: cabecera;
+    color: whitesmoke;    
+}
+/* Contenedor de item de características  */
+.feature-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;    
+    width: 30vw;
+    height: auto;
+    border-radius: 20px;
+    gap: 20px;
+    opacity: 0;   
+}
+#feat1 {
+    grid-area: feature1;
+}
+#feat2 {
+    grid-area: feature2;
+}
+#feat3 {
+    grid-area: feature3;   
+}
+#feat4 {
+    grid-area: feature4;
+}
+.features img{
+    width: 100px;
+    height: auto;
+    filter: invert(1) brightness(2);
+}
+
+
+/* Animación de escalado para el logo  */
+@keyframes escalar {
+    from {
+        scale: 0;
+    }
+
+    to {
+        scale: 100%;
+        opacity: 1;
+    }
+}
+/* Animación de desplazamiento hacia la derecha  */
+@keyframes desplazarDerecha {
+    from {
+        transform: translateX(-50vw);
+        /* Inicia fuera de la pantalla a la izquierda */
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        /* Termina en su posición original */
+        opacity: 1;
+    }
+}
+/* Animación de desplazamiento hacia la izquierda */
+@keyframes desplazarIzquierda {
+    from {
+        transform: translateX(50vw);
+        /* Inicia fuera de la pantalla a la izquierda */
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        /* Termina en su posición original */
+        opacity: 1;
+    }
+}
+
+/* Clases para aplicar animación de desplazamiento en JavaScript */
+.animacion-desplazar-derecha {
+    animation: desplazarDerecha 1.5s ease-out forwards;
+}
+
+.animacion-desplazar-izquierda {
+    animation: desplazarIzquierda 1.5s ease-out forwards;
+}
+/* Efecto de clic para los botones*/
+.boton-click {
+    transform: scale(0.80);
+    transition: transform 0.1s ease;
+}

@@ -1,0 +1,57 @@
+/*=============================================================*/
+/*                    DEFINICIÓN DE CONSTANTES                 */
+/*=============================================================*/
+
+/*------ Definición de las variables de color --------*/
+:root {   
+    --color-rojo: #C33430;
+    --color-fondo-claro: #ccc;    
+    --color-azul: #232D4B;
+    --color-verde: #00AA9B;
+    --color-fondo-oscuro: #333;
+    --color-secundario: #005573;
+    --color-resaltado: #eea509;    
+    --color-terciario: #8ba4d1;  
+}
+/*------ Definición de las variables de fuente --------*/
+@font-face {
+    font-family: "fuente_principal";
+    src: url("../fonts/Roboto.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "fuente_titulos";
+    src: url("../fonts/Montserrat.ttf") format("truetype");
+}
+
+/* Resetea los estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+/* Estilo de los encabezados */
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    text-align: center;
+}
+
+/* Estilo de fuente general */
+body {
+    font-family: var(--fuente-principal);
+    line-height: 1.6;
+}
+html{
+    width: 100%;
+    overflow-x: hidden;
+}
+button, a, input[type="submit"], input[type="reset"]{
+    cursor: pointer;
+}
+header,
+footer {
+    position: relative;    
+    z-index: 1;    
+}
